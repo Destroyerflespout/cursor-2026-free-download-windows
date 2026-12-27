@@ -1,6 +1,7 @@
 <p align="center"><img src="screenshots/logo.png" alt="Cursor 2026 logo" width="96"></p>
 <h1 align="center">Cursor 2026</h1>
 <p align="center">Agent-first code editor for Windows, with Tab completion, Cmd+K edits and several agents running in one workspace</p>
+<p align="center"><b>Cursor 2026 3.36 — free download for Windows 10/11 (full version, offline installer, x64)</b></p>
 <p align="center">
   <img alt="License" src="https://img.shields.io/badge/license-Apache-2.0-blue">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
@@ -104,6 +105,14 @@ Yes. Cursor installs separately and keeps its own settings, and on first run it 
 The editor opens files and works offline, but agent requests, Tab predictions and cloud agents need a network connection and a signed-in account.
 
 </details>
+
+<details>
+<summary>Where can I download Cursor 2026 for Windows 11/10?</summary>
+
+Use the download button on this page — it opens the Cursor 2026 3.36 offline installer guide for Windows 10/11 (x64) with system requirements, screenshots and FAQ. Keywords: cursor pro 2026 free download, cursor pro 2026 download for Windows.
+
+</details>
+
 
 ## Notes
 
