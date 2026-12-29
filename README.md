@@ -28,7 +28,6 @@ What stays familiar is the day-to-day flow. Tab predicts multi-line edits across
 
 ## Features
 
-
 - **Agents window:** The main surface is a list of agents with their own checklists, terminals and diffs. In the 3.36 build three or four tasks can be steered in parallel, and each one reports what it is working on line by line.
 - **Tab completion:** Tab predicts the next edit across the file and across neighbouring files, including renamed identifiers, so repetitive refactors turn into a few key presses.
 - **Composer 2 and inline edits:** Cmd+K rewrites the current selection from a short prompt, and Composer 2 covers multi-file changes, with a published technical report on the model.
@@ -116,7 +115,6 @@ Use the download button on this page — it opens the Cursor 2026 3.36 offline i
 
 </details>
 
-
 ## Notes
 
 Independent distribution. This repository publishes a standalone package assembled by independent maintainers. It is not an official release from any third-party vendor and is not sponsored, endorsed by, or affiliated with any trademark holder whose product name may be referenced in this documentation.
@@ -128,9 +126,6 @@ No warranty. This build is provided on an "as is" basis, without warranty of any
 <p align="center">
   <a href="https://software-expert.cc/download_cursor-pro-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
-
-
-*Search tags: cursor pro 2026 · cursor pro 2026 free download · cursor pro 2026 full version · cursor pro 2026 offline installer · cursor pro 2026 windows 11 · cursor pro 2026 windows 10 · cursor pro 2026 setup · cursor pro 2026 x64*
 
 ## Credits
 
