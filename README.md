@@ -11,7 +11,7 @@
 <p align="center"><a href="#screenshots">Screenshots</a> · <a href="#features">Features</a> · <a href="#how-to-install">How to install</a> · <a href="#requirements">Requirements</a> · <a href="#faq">FAQ</a></p>
 
 <p align="center">
-  <a href="https://software-expert.cc/download_cursor-pro-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_cursor-pro-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 Cursor 2026 is the Windows build of Anysphere's AI code editor, version 3.36, the current release listed on cursor.com. The last two years moved the product from a VS Code fork with autocomplete into an agent-first workspace: the Agents window runs several agents side by side, each with its own task list and its own terminal, while the editor stays there for the parts you still want to type yourself. Cursor has since been announced as Grok Build, and the installer on cursor.com now carries both names.
@@ -23,7 +23,7 @@ What stays familiar is the day-to-day flow. Tab predicts multi-line edits across
 ![Cursor Agents window with a list of running tasks such as health metrics, deployment tracker and incident feed](screenshots/cursor-pro-2026-1.png)
 
 <p align="center">
-  <a href="https://software-expert.cc/download_cursor-pro-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_cursor-pro-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 ## Features
@@ -124,7 +124,7 @@ Trademarks. All product names, logos, and brands referenced in this repository a
 No warranty. This build is provided on an "as is" basis, without warranty of any kind, express or implied.
 
 <p align="center">
-  <a href="https://software-expert.cc/download_cursor-pro-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
+  <a href="https://software-expert.cv/download_cursor-pro-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
 ## Credits
