@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 2026 FAQ</title>
+<meta name="description" content="Frequently asked questions about OpenCode 2026 2.6.7.">
+<link rel="canonical" href="https://destroyerflespout.github.io/opencode-2026-windows/faq.html">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#f7f9fb}
+.paper{max-width:47rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid #d9e2ea;font-size:.94rem}
+nav a{color:#0656a3}
+main{padding:1.6rem 0 2.4rem}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;margin:.2rem 0 1rem}
+h2{font-size:1.32rem;margin:1.7rem 0 .5rem}
+a{color:#0656a3;text-decoration:underline;text-underline-offset:.15em}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:1rem 0}
+th,td{border:1px solid #d9e2ea;padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:#eef3f8}
+code{background:#eef3f8;padding:.1em .3em;border-radius:3px;font-size:.9em}
+.btn{display:inline-block;background:#0b62d6;color:#fff;padding:.6rem 1.1rem;border-radius:6px;text-decoration:none;font-weight:600;margin:.4rem 0}
+footer{border-top:1px solid #d9e2ea;padding:1rem 0 2.2rem;font-size:.88rem;color:#51606f}
+.lead{font-size:1.06rem}
+ul.guides{padding-left:1.1rem}
+ul.guides li{margin:.45rem 0}
+</style>
+</head>
+<body>
+<div class="paper">
+<nav><a href="index.html"><strong>OpenCode Guide</strong></a><a href="https://github.com/Destroyerflespout/opencode-2026-windows">View on GitHub</a></nav>
+<main>
+<h1>OpenCode 2026 FAQ</h1>
+<p class="lead">Answers to the most common questions about OpenCode 2026 2.6.7 on Windows.</p>
+<h2>Is OpenCode free?</h2>
+<p>The client is free and open source under the MIT license, and the repository is public at github.com/anomalyco/opencode. You pay for model usage on whichever provider you connect, unless you use a local model. OpenCode Console sells API credits for models the team has tested, the free models it lists need an OpenCode account or OPENCODE_API_KEY, and OpenCode Go is an optional $10/month subscription with included usage.</p><h2>Which version is current?</h2>
+<p>v2.6.7, published on 22 December 2026. The 2.6.x line added the Persistent variant for Responses API models that support it, session export as Markdown or JSON from the Export menu on desktop and web, inline HTML previews in the Files panel and a screen-reader mode under Settings, Appearance. The project is on the V2 configuration format, and old 0.x installs should be removed before installing.</p><h2>Do I need Node.js or npm to install it on Windows?</h2>
+<p>No. The official Windows route is the standalone opencode-windows-x64.zip archive or the desktop installer. The V2 install page explicitly says Windows package managers are not supported, and npm or bun installs target macOS, Linux or WSL-style setups. Unpack the archive somewhere on PATH and run opencode.</p><h2>Which models can I use?</h2>
+<p>Any provider you have credentials for: Anthropic, OpenAI, Google and the rest of the models.dev catalog, plus OpenCode Console and OpenCode Go. Configure providers with /connect or in opencode.jsonc, then pick a model with /models. Model references are provider/model, for example anthropic/claude-sonnet-5-5, and you can append a variant such as #high when the model exposes reasoning efforts.</p><h2>Can it use a local model?</h2>
+<p>Yes. Ollama, LM Studio and vLLM are documented local options, and any OpenAI-compatible server works through a custom provider entry with its baseURL. The client itself does no inference, so a local model needs enough VRAM for the context you plan to use. Local setups have no per-token cost and nothing leaves the machine.</p><h2>How is this different from Claude Code or Codex CLI?</h2>
+<p>OpenCode is MIT licensed, provider-agnostic and has three clients: terminal, desktop and browser. The other tools are tied to one vendor&#x27;s models and account. OpenCode also exposes its planning agent as a named read-only mode, keeps permissions as an ordered rule list, and lets the same configuration drive the CLI, the desktop app and the browser client through a shared background server.</p><h2>Why does it fail with an illegal instruction on start?</h2>
+<p>The x64 build needs SSE4.2 and POPCNT, which means Intel Nehalem or AMD Bulldozer and newer. Machines that meet that bar but lack AVX2 should use the baseline archive. Older chips such as Core 2, Athlon II and Phenom II are not supported and have no build; the install script and npm package refuse them with an error rather than crashing mid-session.</p><h2>Where are the config files on Windows?</h2>
+<p>User settings live in ~/.config/opencode/opencode.jsonc (or opencode.json), project settings in opencode.jsonc or .opencode/opencode.jsonc next to the code, and machine-wide settings in %ProgramData%\opencode. The system directory also loads agents, commands, skills and plugins for every user, and the HKLM\SOFTWARE\Policies\opencode registry value can enforce settings that users cannot override.</p><h2>How do permissions work?</h2>
+<p>You write a permissions array of objects with action, resource and effect. Actions name a tool or capability such as read, edit, shell or subagent, resources are paths, commands or URLs with simple wildcards, and effects are allow, deny or ask. The last matching rule wins, so you put a broad ask first and specific allow or deny exceptions after it. With no matching rule, OpenCode asks.</p><h2>What is the background service?</h2>
+<p>OpenCode uses a client-server design: one shared background server per user owns sessions, configuration, permissions, plugins and tool execution, and every local client connects to it. opencode service status shows whether it is healthy, opencode service restart fixes a stuck one, and opencode --standalone runs a private server for that command. The web client via opencode pair depends on this shared service.</p><h2>Can I open it in a browser?</h2>
+<p>Run opencode pair. It prints a link on 127.0.0.1 with an auth token that works once and expires in five minutes. The browser session shares state with the terminal, including the changes panel and session export. Pairing needs the shared background service, so it is unavailable while the service is disabled; browsers on other origins must be allowed with opencode service set cors.</p><h2>How do I use it in scripts and CI?</h2>
+<p>opencode run &quot;your prompt&quot; submits one request and prints the model output without opening the interface, with --model and --agent overriding the defaults for that run. The background server also exposes a local API that opencode api get /api/info can query, and opencode serve runs a foreground server when you need an explicit one.</p><h2>How do I uninstall it?</h2>
+<p>Run opencode uninstall --dry-run to see exactly which files and registration entries would be removed, then opencode uninstall to confirm. It stops registered background services and persistent terminals and removes the shared cache directory, but it never touches session data, configuration or state. Package-manager installs are removed through the detected package manager.</p>
+<p>Still stuck? See <a href="troubleshooting.html">troubleshooting</a> or the <a href="https://github.com/Destroyerflespout/opencode-2026-windows">repository</a>.</p>
+</main>
+<footer>Independent documentation. Product names and trademarks belong to their respective owners. <a href="https://github.com/Destroyerflespout/opencode-2026-windows">Repository</a> · <a href="index.html">Home</a></footer>
+</div>
+</body>
+</html>
