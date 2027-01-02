@@ -1,6 +1,5 @@
-*.o
-*.obj
+*.lib
+.cache/
 *.exe
-build/
-*.log
-.vs/
+dist/
+bin/Debug/

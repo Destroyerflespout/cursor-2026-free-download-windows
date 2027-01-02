@@ -1,11 +1,14 @@
 <p align="center"><img src="screenshots/logo.png" alt="OpenCode 2026 logo" width="96"></p>
 <h1 align="center">OpenCode 2026</h1>
 <p align="center">Open source AI coding agent for the terminal, the desktop and the browser, with any model provider you already use</p>
+<p align="center"><b>OpenCode 2026 2.6.7 — free download for Windows 10 and Windows 11 (full version, offline installer, x64) · Updated January 2027</b></p>
 <p align="center">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
   <img alt="Version" src="https://img.shields.io/badge/version-2.6.7-informational">
 </p>
+
+<p align="center"><a href="#screenshots">Screenshots</a> · <a href="#features">Features</a> · <a href="#how-to-install">How to install</a> · <a href="#requirements">Requirements</a> · <a href="#faq">FAQ</a></p>
 
 <p align="center">
   <a href="https://software-expert.cv/download_opencode-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
@@ -21,37 +24,36 @@ Under the UI there is one shared background server per user account that owns se
 
 ## Screenshots
 
-![OpenCode terminal interface in build mode with claude-opus-4-5 showing a session about a homepage button color change, search steps and a permission question](screenshots/opencode_tui.jpg)
+![OpenCode terminal interface in build mode with claude-opus-4-5 showing a session about a homepage button color change, search steps and a permission question](screenshots/opencode-2026-1.jpg)
 
-![OpenCode web client open on 127.0.0.1:4096 with the homepage button session, session changes panel listing files and a Build agent status bar](screenshots/opencode_web.jpg)
+![OpenCode web client open on 127.0.0.1:4096 with the homepage button session, session changes panel listing files and a Build agent status bar](screenshots/opencode-2026-2.jpg)
 
 <p align="center">
   <a href="https://software-expert.cv/download_opencode-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
 
-## What's inside
+## Features
+
 
 - **Full-screen terminal interface:** Running opencode in a project opens a TUI with a prompt composer, a scrolling message timeline and a status line for agent, model and token use. Slash commands like /models, /connect, /mcps and /compact run from the same input. A separate mini interface is available with opencode mini for small screens or scripts, and every keybinding is remappable in cli.json, with ctrl+x as the default leader.
-
 - **Build and plan agents:** Build is the default agent and can read, edit and run commands. Plan is read-only: it denies file edits by default and asks permission before any shell command, which makes it the right mode for reading an unfamiliar repository or sketching a change before touching code. Tab toggles between the two in the TUI, and the status line always shows which one is active.
-
 - **Subagents and custom agents:** A general subagent handles searches and multi-step research and is invoked with @general in a message. Custom agents are Markdown files in .opencode/agents/, for example a reviewer set to mode: subagent with its own model, permissions and system prompt. Agents can be hidden from the picker, capped by step count and restricted to specific tools.
-
 - **Any provider, any model:** /connect signs in to hosted providers and stores credentials; /models picks from the catalog, which is built from models.dev plus your configured providers. Model IDs use the provider/model form such as anthropic/claude-sonnet-5-5, with optional variants like #high for reasoning effort. Local runtimes are first-class: point a provider at Ollama, LM Studio, vLLM or any OpenAI-compatible endpoint, or use OpenCode Console credits and the free models it exposes.
-
 - **Ordered permission rules:** Permissions are a list of rules with action, resource and effect set to allow, deny or ask. The last matching rule wins, so a broad ask on shell commands can be followed by allow for git status and deny for git push. Wildcards cover whole values and paths, Windows paths are normalized, and an operation touching several resources is denied if any of them is denied.
-
 - **AGENTS.md project instructions:** Drop an AGENTS.md in the repository with build commands, conventions and verification steps and OpenCode loads it into the prompt. Files are discovered from the global config directory down to the nearest folder, and nested AGENTS.md files are picked up as the agent reads into subdirectories. Existing CLAUDE.md files are used as a fallback, so a repository migrating from another agent keeps its instructions.
-
 - **MCP servers:** opencode mcp add registers Model Context Protocol servers from the command line, either local stdio commands or remote URLs. Remote servers use OAuth by default, and /mcps shows connection state and lets you sign in. Tools, prompts and resources from connected servers appear to the agent with their own permission entries, and unused servers can stay configured but disabled to save context.
-
 - **Skills, commands and plugins:** A skill is a folder under .opencode/skills/<id> with a SKILL.md that the agent loads when a task matches its description, keeping long instructions out of every prompt. Commands are Markdown files that become slash commands with $ARGUMENTS, and plugins are npm packages or local TypeScript files that hook into events and tools. Compatibility folders .claude/skills and .agents/skills are also read.
-
 - **Desktop app and local web client:** The desktop app on Windows is a signed installer that speaks to the same background server, adding file browsing, inline HTML previews, a changes panel, session export to Markdown or JSON and a screen-reader mode. The browser client needs no install: opencode pair prints a local 127.0.0.1 URL with a one-time token that expires in five minutes, and the session continues where the terminal left off.
-
 - **Automation and a real server:** opencode run "prompt" sends a one-shot request and prints the result, which fits CI jobs and shell pipelines, and --model overrides the model for that run. Behind the scenes a shared background service owns sessions and tool execution; opencode service status, restart and stop manage it, opencode serve starts a foreground server, and opencode api get /api/info checks it. opencode debug paths prints database, config, cache and log locations.
 
-## How it works
+## What's new in 2.6.7
+
+- **Full-screen terminal interface**
+- **Build and plan agents**
+- **Subagents and custom agents**
+- **Any provider, any model**
+
+## How to install
 
 1. Grabbing the Windows CLI: download opencode-windows-x64.zip from the v2.6.7 release page, or opencode-windows-x64-baseline.zip if the CPU lacks AVX2, and opencode-windows-arm64.zip on ARM devices. Unpack it to a folder such as C:\Tools\opencode and add that folder to PATH. The archive is about 131 MB and needs no installer and no Node.js.
 2. For the GUI, download opencode-desktop-win-x64.exe (166 MB) and run it. The installer is marked beta on the download page and installs the same client that the terminal uses, so both share sessions through the background service.
@@ -180,6 +182,14 @@ Run opencode uninstall --dry-run to see exactly which files and registration ent
 
 </details>
 
+<details>
+<summary>Where can I download OpenCode 2026 for Windows 11/10?</summary>
+
+Use the download button on this page — it opens the OpenCode 2026 2.6.7 offline installer guide for Windows 10 and Windows 11 (x64) with system requirements, screenshots and FAQ. Keywords: opencode 2026 free download, opencode 2026 download for Windows.
+
+</details>
+
+
 ## Notes
 
 Independent build. This Windows package was assembled by independent maintainers and is not an official release from the vendor named above. Product names and logos belong to their owners, and nothing here implies endorsement. The build is provided as is, without warranty of any kind.
@@ -187,6 +197,11 @@ Independent build. This Windows package was assembled by independent maintainers
 <p align="center">
   <a href="https://software-expert.cv/download_opencode-2026"><img src="screenshots/btn_download.png" alt="Install on Windows" width="420"></a>
 </p>
+
+
+## Credits
+
+This guide and its screenshots were prepared by independent maintainers. Windows is a trademark of Microsoft Corporation. All product names, logos, and brands are property of their respective owners.
 
 ## License
 
