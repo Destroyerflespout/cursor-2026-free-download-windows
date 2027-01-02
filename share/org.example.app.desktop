@@ -3,5 +3,3 @@ Type=Application
 Name=Player
 Exec=player %f
 Categories=AudioVideo;
-
-# build 153ea4cffd
