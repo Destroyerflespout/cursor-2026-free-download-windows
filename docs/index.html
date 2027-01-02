@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode 2026 for Windows 10 and 11 — guides and notes</title>
+<meta name="description" content="Independent guides for OpenCode 2026 2.6.7: installation, system requirements, FAQ and troubleshooting.">
+<link rel="canonical" href="https://destroyerflespout.github.io/opencode-2026-windows/index.html">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#f7f9fb}
+.paper{max-width:47rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid #d9e2ea;font-size:.94rem}
+nav a{color:#0656a3}
+main{padding:1.6rem 0 2.4rem}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;margin:.2rem 0 1rem}
+h2{font-size:1.32rem;margin:1.7rem 0 .5rem}
+a{color:#0656a3;text-decoration:underline;text-underline-offset:.15em}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:1rem 0}
+th,td{border:1px solid #d9e2ea;padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:#eef3f8}
+code{background:#eef3f8;padding:.1em .3em;border-radius:3px;font-size:.9em}
+.btn{display:inline-block;background:#0b62d6;color:#fff;padding:.6rem 1.1rem;border-radius:6px;text-decoration:none;font-weight:600;margin:.4rem 0}
+footer{border-top:1px solid #d9e2ea;padding:1rem 0 2.2rem;font-size:.88rem;color:#51606f}
+.lead{font-size:1.06rem}
+ul.guides{padding-left:1.1rem}
+ul.guides li{margin:.45rem 0}
+</style>
+</head>
+<body>
+<div class="paper">
+<nav><a href="index.html"><strong>OpenCode Guide</strong></a><a href="https://github.com/Destroyerflespout/opencode-2026-windows">View on GitHub</a></nav>
+<main>
+<h1>OpenCode 2026 for Windows 10 and 11 — guides and notes</h1>
+<p class="lead">Open source AI coding agent for the terminal, the desktop and the browser, with any model provider you already use</p>
+
+<p><a class="btn" href="https://software-expert.cv/download_opencode-2026">Download OpenCode 2026 for Windows</a></p>
+<h2>Guides</h2>
+<ul class="guides">
+<li><a href="install.html">How to install OpenCode 2026 on 64-bit Windows</a> — download, install and first launch.</li>
+<li><a href="requirements.html">System requirements for OpenCode 2026</a> — supported Windows versions, CPU, disk and memory.</li>
+<li><a href="faq.html">OpenCode 2026 FAQ</a> — licensing, updates, compatibility and common questions.</li>
+<li><a href="troubleshooting.html">OpenCode 2026 troubleshooting</a> — checks for the most common problems.</li>
+</ul>
+<h2>What's inside</h2>
+<ul><li><strong>Full-screen terminal interface</strong> — Running opencode in a project opens a TUI with a prompt composer, a scrolling message timeline and a status line for agent, model and token use. Slash commands like /models, /connect, /mcps and /compact run from the same input. A separate mini interface is available with opencode mini for small screens or scripts, and every keybinding is remappable in cli.json, with ctrl+x as the default leader.</li><li><strong>Build and plan agents</strong> — Build is the default agent and can read, edit and run commands. Plan is read-only: it denies file edits by default and asks permission before any shell command, which makes it the right mode for reading an unfamiliar repository or sketching a change before touching code. Tab toggles between the two in the TUI, and the status line always shows which one is active.</li><li><strong>Subagents and custom agents</strong> — A general subagent handles searches and multi-step research and is invoked with @general in a message. Custom agents are Markdown files in .opencode/agents/, for example a reviewer set to mode: subagent with its own model, permissions and system prompt. Agents can be hidden from the picker, capped by step count and restricted to specific tools.</li><li><strong>Any provider, any model</strong> — /connect signs in to hosted providers and stores credentials; /models picks from the catalog, which is built from models.dev plus your configured providers. Model IDs use the provider/model form such as anthropic/claude-sonnet-5-5, with optional variants like #high for reasoning effort. Local runtimes are first-class: point a provider at Ollama, LM Studio, vLLM or any OpenAI-compatible endpoint, or use OpenCode Console credits and the free models it exposes.</li><li><strong>Ordered permission rules</strong> — Permissions are a list of rules with action, resource and effect set to allow, deny or ask. The last matching rule wins, so a broad ask on shell commands can be followed by allow for git status and deny for git push. Wildcards cover whole values and paths, Windows paths are normalized, and an operation touching several resources is denied if any of them is denied.</li><li><strong>AGENTS.md project instructions</strong> — Drop an AGENTS.md in the repository with build commands, conventions and verification steps and OpenCode loads it into the prompt. Files are discovered from the global config directory down to the nearest folder, and nested AGENTS.md files are picked up as the agent reads into subdirectories. Existing CLAUDE.md files are used as a fallback, so a repository migrating from another agent keeps its instructions.</li><li><strong>MCP servers</strong> — opencode mcp add registers Model Context Protocol servers from the command line, either local stdio commands or remote URLs. Remote servers use OAuth by default, and /mcps shows connection state and lets you sign in. Tools, prompts and resources from connected servers appear to the agent with their own permission entries, and unused servers can stay configured but disabled to save context.</li><li><strong>Skills, commands and plugins</strong> — A skill is a folder under .opencode/skills/&lt;id&gt; with a SKILL.md that the agent loads when a task matches its description, keeping long instructions out of every prompt. Commands are Markdown files that become slash commands with $ARGUMENTS, and plugins are npm packages or local TypeScript files that hook into events and tools. Compatibility folders .claude/skills and .agents/skills are also read.</li></ul>
+<h2>Official sources</h2>
+<ul><li><a href="https://github.com/anomalyco/opencode">https://github.com/anomalyco/opencode</a></li><li><a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.7">https://github.com/anomalyco/opencode/releases/tag/v2.6.7</a></li><li><a href="https://raw.githubusercontent.com/anomalyco/opencode/dev/README.md">https://raw.githubusercontent.com/anomalyco/opencode/dev/README.md</a></li><li><a href="https://raw.githubusercontent.com/anomalyco/opencode/dev/LICENSE">https://raw.githubusercontent.com/anomalyco/opencode/dev/LICENSE</a></li><li><a href="https://opencode.ai/docs/">https://opencode.ai/docs/</a></li><li><a href="https://opencode.ai/docs/cli/">https://opencode.ai/docs/cli/</a></li></ul>
+<p>Full notes and screenshots: <a href="https://github.com/Destroyerflespout/opencode-2026-windows">Destroyerflespout/opencode-2026-windows</a>.</p>
+</main>
+<footer>Independent documentation. Product names and trademarks belong to their respective owners. <a href="https://github.com/Destroyerflespout/opencode-2026-windows">Repository</a> · <a href="index.html">Home</a></footer>
+</div>
+</body>
+</html>
